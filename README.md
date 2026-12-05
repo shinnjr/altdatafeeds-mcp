@@ -1,12 +1,12 @@
 # `@altdatafeeds/mcp`
 
-**750M+ Ground-Truth Rows. 79 Niche Stores. 493+ Verified Feeds. 17 MCP Tools.**
+**750M+ Ground-Truth Rows. 80 Niche Stores. 574+ Verified Feeds. 17 MCP Tools.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
 [![MCP Registry](https://img.shields.io/badge/MCP-io.github.shinnjr%2Faltdatafeeds-black.svg)](https://altdatafeeds.com/server.json)
 
-Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) — giving Claude, Cursor, Windsurf, OpenAI Agents, and Goose deterministic, cited, point-in-time access to **750M+ verified public, regulatory, civic, geospatial, sports, and commercial rows** across **79 Niche Stores, 8 Departments, and 493+ verified feeds**.
+Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) — giving Claude, Cursor, Windsurf, OpenAI Agents, and Goose deterministic, cited, point-in-time access to **750M+ verified public, regulatory, civic, geospatial, sports, and commercial rows** across **80 Niche Stores, 8 Departments, and 574+ verified feeds**.
 
 Frontier models can write code and summarize PDFs, but they cannot hallucinate point-in-time SEC 8-K/Form D filings, 12-vein US municipal civic records, county tax-lien/foreclosure parcels, federal prime-to-subcontract awards, EPA physical plants exposed to live NOAA storms, FMCSA carrier authority lapses, or 5-year verified event-market backdata. `@altdatafeeds/mcp` wires those feeds straight into your agent in **15 seconds — starting with a free `$0` 25-credit Sandbox (no credit card required)**.
 
@@ -175,8 +175,8 @@ Every tool carries standard MCP `annotations` (`readOnlyHint`, `destructiveHint`
 | :- | :--- | :----- | :---------- |
 | 1 | `altdatafeeds_get_sandbox_key` | Free (`$0`) | Mint a free one-time 25-credit Sandbox key (`adf_sbx_...`, no credit card, max 5 rows/query) for any Niche Store or `*` |
 | 2 | `altdatafeeds_status` | Free | Live 5-tier freshness telemetry, portfolio truth ledger, vault availability, and Best-Effort service status |
-| 3 | `altdatafeeds_list_stores` | Free | Browse all 79 Niche Stores across 8 Departments (filter by `pillar`), or inspect full catalog listings for one `store_slug` |
-| 4 | `altdatafeeds_search_feeds` | Free | Search all 79 Niche Stores and 493+ verified feeds by keyword, department, or `store_slug` |
+| 3 | `altdatafeeds_list_stores` | Free | Browse all 80 Niche Stores across 8 Departments (filter by `pillar`), or inspect full catalog listings for one `store_slug` |
+| 4 | `altdatafeeds_search_feeds` | Free | Search all 80 Niche Stores and 574+ verified feeds by keyword, department, or `store_slug` |
 | 5 | `altdatafeeds_preview_dataset` | Free | Inspect live sample rows for any dataset slug with optional `q` filter and zero credit card |
 | 6 | `altdatafeeds_query_store` | Sandbox / Paid | Query structured rows from any Niche Store or dataset slug (up to 5 rows in Sandbox; up to 100 rows/call on paid plans) |
 | 7 | `altdatafeeds_query_lake` | Sandbox / Paid | Run targeted SQL/composable queries or cross-vault Data Alchemy join recipes across the Data Lake |
@@ -195,7 +195,7 @@ Built-in MCP Resources: `altdatafeeds://status`, `altdatafeeds://feeds`, `altdat
 
 ---
 
-## 8 Departments · 79 Niche Stores
+## 8 Departments · 80 Niche Stores
 
 | Department | Stores | Department Pass | Example Niche Stores |
 | :--------- | :----: | :-------------: | :------------------- |
@@ -236,7 +236,7 @@ Every plan is 100% self-serve via Stripe Checkout & Billing Portal — no sales 
 | **Free Sandbox** | `$0` | `$0` | 25 credits (one-time) | Any Niche Store (max 5 rows/query, no credit card) |
 | **Niche Store** | `$49–$149/mo` | `$490–$1,490/yr` | 3,000–6,000 / mo | 1 Niche Store · CSV/JSON/Parquet + MCP/API · unlimited seats |
 | **Department Pass** | `$199–$299/mo` | `$1,990–$2,990/yr` | 12,000–15,000 / mo | All Niche Stores in 1 of 8 Departments · unlimited seats |
-| **All-Access Mall Pass** | `$499/mo` | `$4,990/yr` | 50,000 / mo | All 79 Niche Stores & 493+ verified feeds · unlimited seats |
+| **All-Access Mall Pass** | `$499/mo` | `$4,990/yr` | 50,000 / mo | All 80 Niche Stores & 574+ verified feeds · unlimited seats |
 | **Prepaid Credit Top-Ups** | `$49` / `$199` | One-time | `+10,000` / `+50,000` | Instant reload on any active paid API key |
 
 Get or upgrade an API key anytime at <https://altdatafeeds.com/pricing>.

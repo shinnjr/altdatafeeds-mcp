@@ -2,7 +2,7 @@
   "name": "@altdatafeeds/mcp",
   "mcpName": "io.github.shinnjr/altdatafeeds",
   "version": "1.0.0",
-  "description": "Official MCP server for AltDataFeeds — 750M+ rows across 79 Niche Stores, 493+ verified feeds, and 17 MCP tools with a free 25-credit sandbox.",
+  "description": "Official MCP server for AltDataFeeds — 750M+ rows across 80 Niche Stores, 574+ verified feeds, and 17 MCP tools with a free 25-credit sandbox.",
   "type": "module",
   "license": "MIT",
   "author": "AltDataFeeds <support@altdatafeeds.com>",

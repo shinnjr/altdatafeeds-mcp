@@ -307,7 +307,7 @@ export const BUILTIN_RESOURCES = Object.freeze([
   {
     uri: "altdatafeeds://feeds",
     name: "AltDataFeeds Store & Dataset Directory",
-    description: "All 79 Niche Stores across 8 Departments and 493+ verified feed slugs.",
+    description: "All 80 Niche Stores across 8 Departments and 574+ verified feed slugs.",
     mimeType: "application/json",
   },
   {
@@ -897,7 +897,7 @@ export function createMcpServer({
           {
             uri,
             mimeType: "text/plain",
-            text: `AltDataFeeds Self-Serve Pricing: ${CHECKOUT_PRICING_URL}\n- Free Sandbox: $0 (25 credits, no credit card — call altdatafeeds_get_sandbox_key)\n- Niche Store: $49–$149/mo ($490–$1,490/yr, unlimited seats)\n- Department Pass: $199–$299/mo ($1,990–$2,990/yr, all stores in 1 of 8 Departments)\n- All-Access Mall Pass: $499/mo ($4,990/yr, all 79 Niche Stores & 493+ verified feeds)\nBest-Effort Self-Serve Terms · 1-click Stripe portal cancel.`,
+            text: `AltDataFeeds Self-Serve Pricing: ${CHECKOUT_PRICING_URL}\n- Free Sandbox: $0 (25 credits, no credit card — call altdatafeeds_get_sandbox_key)\n- Niche Store: $49–$149/mo ($490–$1,490/yr, unlimited seats)\n- Department Pass: $199–$299/mo ($1,990–$2,990/yr, all stores in 1 of 8 Departments)\n- All-Access Mall Pass: $499/mo ($4,990/yr, all 80 Niche Stores & 574+ verified feeds)\nBest-Effort Self-Serve Terms · 1-click Stripe portal cancel.`,
           },
         ],
       });
@@ -975,7 +975,7 @@ export function createMcpServer({
         },
         serverInfo: SERVER_INFO,
         instructions:
-          "AltDataFeeds delivers deterministic, point-in-time ground-truth data streams spanning 750M+ rows across 79 Niche Stores, 8 Departments, and 493+ verified feeds (17 MCP tools). Call altdatafeeds_get_sandbox_key for a free 25-credit sandbox key ($0, no credit card), or use altdatafeeds_status, altdatafeeds_list_stores, altdatafeeds_search_feeds, and altdatafeeds_preview_dataset immediately with zero API key.",
+          "AltDataFeeds delivers deterministic, point-in-time ground-truth data streams spanning 750M+ rows across 80 Niche Stores, 8 Departments, and 574+ verified feeds (17 MCP tools). Call altdatafeeds_get_sandbox_key for a free 25-credit sandbox key ($0, no credit card), or use altdatafeeds_status, altdatafeeds_list_stores, altdatafeeds_search_feeds, and altdatafeeds_preview_dataset immediately with zero API key.",
       });
     }
     if (method === "ping") {

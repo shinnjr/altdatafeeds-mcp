@@ -588,7 +588,7 @@ test("bin/altdatafeeds-mcp.mjs stdio child process end-to-end", async () => {
   }
 });
 
-test("MCP 17-tool annotations, live 750M+/79/493+ instructions, sandbox key, civic & 5yr tools", async () => {
+test("MCP 17-tool annotations, live 750M+/80/574+ instructions, sandbox key, civic & 5yr tools", async () => {
   assert.equal(BUILTIN_TOOLS.length, 17, "must expose all 17 builtin MCP tools");
   for (const tool of BUILTIN_TOOLS) {
     assert.ok(tool.annotations, `tool ${tool.name} missing MCP annotations`);
@@ -624,9 +624,9 @@ test("MCP 17-tool annotations, live 750M+/79/493+ instructions, sandbox key, civ
     });
     const instr = initResp.result.instructions;
     assert.match(instr, /750M\+ rows/);
-    assert.match(instr, /79 Niche Stores/);
+    assert.match(instr, /80 Niche Stores/);
     assert.match(instr, /8 Departments/);
-    assert.match(instr, /493\+ verified feeds/);
+    assert.match(instr, /574\+ verified feeds/);
     assert.doesNotMatch(instr, /18 verticals|347\+ datasets|629M/);
 
     const sbxResp = await server.handleMessage({
