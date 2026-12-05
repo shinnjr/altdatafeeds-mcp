@@ -1,0 +1,26 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      ALTDATAFEEDS_API_KEY:
+        type: string
+        description: "Optional AltDataFeeds API key (leave blank for free discovery or call altdatafeeds_get_sandbox_key for a free 25-credit key)."
+      ALTDATAFEEDS_BASE_URL:
+        type: string
+        default: "https://altdatafeeds.com"
+        description: "Optional API origin override (defaults to https://altdatafeeds.com)."
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["bin/altdatafeeds-mcp.mjs"],
+      env: {
+        ...(config.ALTDATAFEEDS_API_KEY ? { ALTDATAFEEDS_API_KEY: config.ALTDATAFEEDS_API_KEY } : {}),
+        ...(config.ALTDATAFEEDS_BASE_URL ? { ALTDATAFEEDS_BASE_URL: config.ALTDATAFEEDS_BASE_URL } : {}),
+      },
+    })
+  exampleConfig:
+    ALTDATAFEEDS_API_KEY: ""
+    ALTDATAFEEDS_BASE_URL: "https://altdatafeeds.com"

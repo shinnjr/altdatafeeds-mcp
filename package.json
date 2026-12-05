@@ -1,0 +1,65 @@
+{
+  "name": "@altdatafeeds/mcp",
+  "mcpName": "io.github.shinnjr/altdatafeeds",
+  "version": "1.0.0",
+  "description": "Official MCP server for AltDataFeeds — 750M+ rows across 79 Niche Stores, 493+ verified feeds, and 17 MCP tools with a free 25-credit sandbox.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AltDataFeeds <support@altdatafeeds.com>",
+  "homepage": "https://github.com/shinnjr/altdatafeeds-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shinnjr/altdatafeeds-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shinnjr/altdatafeeds-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "altdatafeeds",
+    "alternative-data",
+    "point-in-time",
+    "datasets",
+    "750m-rows",
+    "niche-stores",
+    "civic-intelligence",
+    "prediction-markets",
+    "sec-filings",
+    "kyb",
+    "parcels",
+    "claude-code",
+    "claude-desktop",
+    "cursor",
+    "windsurf",
+    "goose",
+    "ai-agents",
+    "free-sandbox"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./src/server.mjs",
+  "exports": {
+    ".": "./src/server.mjs"
+  },
+  "bin": {
+    "altdatafeeds-mcp": "./bin/altdatafeeds-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "smithery.yaml",
+    "glama.json"
+  ],
+  "scripts": {
+    "start": "node ./bin/altdatafeeds-mcp.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

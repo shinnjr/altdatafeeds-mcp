@@ -1,0 +1,55 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.shinnjr/altdatafeeds",
+  "description": "750M+ rows across 79 Niche Stores & 493+ verified feeds (17 MCP tools, free 25-credit sandbox).",
+  "repository": {
+    "url": "https://github.com/shinnjr/altdatafeeds-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://altdatafeeds.com",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@altdatafeeds/mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ALTDATAFEEDS_API_KEY",
+          "description": "Optional API key (omit for free discovery or call altdatafeeds_get_sandbox_key for a free 25-credit key).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "ALTDATAFEEDS_BASE_URL",
+          "description": "Optional API origin override (defaults to https://altdatafeeds.com).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false,
+          "default": "https://altdatafeeds.com"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://altdatafeeds.com/api/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer token (Bearer adf_sbx_... or Bearer adf_live_...). Omit for free discovery tools.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
