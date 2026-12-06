@@ -623,7 +623,7 @@ test("MCP 17-tool annotations, live 750M+/80/574+ instructions, sandbox key, civ
       params: { protocolVersion: "2024-11-05" },
     });
     const instr = initResp.result.instructions;
-    assert.match(instr, /frontier models were never trained on/i);
+    assert.match(instr, /Feed your AI data ChatGPT doesn't have/i);
     assert.match(instr, /750M\+ rows/);
     assert.match(instr, /80 Niche Stores/);
     assert.match(instr, /8 Departments/);

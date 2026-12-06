@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.shinnjr/altdatafeeds",
-  "description": "Data frontier models were never trained on: 80 stores, 599+ feeds, 17 MCP tools, $0 sandbox.",
+  "description": "Feed your AI data ChatGPT doesn't have: 80 live data stores, 599+ feeds, 17 MCP tools.",
   "repository": {
     "url": "https://github.com/shinnjr/altdatafeeds-mcp",
     "source": "github"

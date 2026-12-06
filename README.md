@@ -1,6 +1,6 @@
 # `@altdatafeeds/mcp`
 
-**Data frontier models were never trained on.** 750M+ Ground-Truth Rows · 80 Niche Stores · 599+ Verified Feeds · 17 MCP Tools.
+**Feed your AI data ChatGPT doesn't have.** Plug live data stores straight into Claude, Cursor, ChatGPT, or Goose — 750M+ verified rows · 80 Niche Stores · 599+ feeds · 17 MCP tools.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
@@ -8,7 +8,7 @@
 
 Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) — giving Claude, Cursor, Windsurf, OpenAI Agents, and Goose deterministic, cited, point-in-time access to **750M+ verified public, regulatory, civic, geospatial, sports, and commercial rows** across **80 Niche Stores, 8 Departments, and 599+ verified feeds**.
 
-Out-of-the-box AI agents give everyone the exact same static training data. Over **90%** of AltDataFeeds isn't in ChatGPT or Claude's training weights — live 15-minute/daily feeds, raw government XML/GIS/county filings (including IRS 990-PF foundations where 81% have no website), and newly cross-joined Data Alchemy tables web search cannot aggregate: point-in-time SEC 8-K/Form D filings, 12-vein US municipal civic records, county tax-lien/foreclosure parcels, federal prime-to-subcontract awards, EPA physical plants exposed to live NOAA storms, FMCSA carrier authority lapses, and 5-year verified event-market backdata. `@altdatafeeds/mcp` wires those feeds straight into your agent in **15 seconds — starting with a free `$0` 25-credit Sandbox (no credit card required)**.
+Default AI agents give everyone the exact same answers from the same static training data. `@altdatafeeds/mcp` plugs live, verified data stores straight into your agent in **15 seconds — starting with a free `$0` 25-credit Sandbox (no credit card required)** — covering live markets, off-market property, municipal civic records, corporate filings, federal contracts, physical climate hazards, and 5-year verified backdata.
 
 - **Zero runtime dependencies** — pure Node.js `>= 20` native `fetch` + stdio JSON-RPC 2.0
 - **Free `$0` 25-Credit Sandbox built into MCP** — call `altdatafeeds_get_sandbox_key` right inside your agent chat (no signup, no credit card)

@@ -975,7 +975,7 @@ export function createMcpServer({
         },
         serverInfo: SERVER_INFO,
         instructions:
-          "Data frontier models were never trained on — AltDataFeeds delivers deterministic, point-in-time ground-truth data streams spanning 750M+ rows across 80 Niche Stores, 8 Departments, and 599+ verified feeds (17 MCP tools; 90%+ live feeds, raw public filings, and cross-joined tables). Call altdatafeeds_get_sandbox_key for a free 25-credit sandbox key ($0, no credit card), or use altdatafeeds_status, altdatafeeds_list_stores, altdatafeeds_search_feeds, and altdatafeeds_preview_dataset immediately with zero API key.",
+          "Feed your AI data ChatGPT doesn't have — AltDataFeeds plugs live, verified data stores into your agent spanning 750M+ rows across 80 Niche Stores, 8 Departments, and 599+ verified feeds (17 MCP tools). Call altdatafeeds_get_sandbox_key for a free 25-credit sandbox key ($0, no credit card), or use altdatafeeds_status, altdatafeeds_list_stores, altdatafeeds_search_feeds, and altdatafeeds_preview_dataset immediately with zero API key.",
       });
     }
     if (method === "ping") {

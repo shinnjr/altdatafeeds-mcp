@@ -2,7 +2,7 @@
   "name": "@altdatafeeds/mcp",
   "mcpName": "io.github.shinnjr/altdatafeeds",
   "version": "1.0.0",
-  "description": "Data frontier models were never trained on — official AltDataFeeds MCP server across 80 Niche Stores, 599+ verified feeds, and 17 MCP tools ($0 25-credit sandbox).",
+  "description": "Feed your AI data ChatGPT doesn't have — official AltDataFeeds MCP server connecting live data stores to Claude, Cursor, and AI agents ($0 sandbox).",
   "type": "module",
   "license": "MIT",
   "author": "AltDataFeeds <support@altdatafeeds.com>",
