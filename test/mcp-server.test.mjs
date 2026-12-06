@@ -749,6 +749,9 @@ test("Registry manifests (package.json, server.json, smithery.yaml, glama.json, 
   assert.equal(serverJson.repository.url, "https://github.com/shinnjr/altdatafeeds-mcp");
   assert.equal(serverJson.remotes[0].type, "streamable-http");
   assert.equal(serverJson.remotes[0].url, "https://altdatafeeds.com/mcp");
+  assert.equal(serverJson.packages[0].registryType, "npm");
+  assert.equal(serverJson.packages[0].identifier, "@altdatafeeds/mcp");
+  assert.equal(serverJson.packages[0].version, "1.0.0");
 
   const glamaJson = JSON.parse(readFileSync(join(PKG_DIR, "glama.json"), "utf8"));
   assert.equal(glamaJson.$schema, "https://glama.ai/mcp/schemas/server.json");
@@ -767,7 +770,7 @@ test("Registry manifests (package.json, server.json, smithery.yaml, glama.json, 
     readme,
     /claude mcp add --transport http altdatafeeds https:\/\/altdatafeeds\.com\/mcp/,
   );
-  assert.match(readme, /npx -y github:shinnjr\/altdatafeeds-mcp/);
+  assert.match(readme, /npx -y @altdatafeeds\/mcp/);
   assert.match(readme, /altdatafeeds_get_sandbox_key/);
   assert.match(readme, /altdatafeeds_civic_search/);
   assert.match(readme, /altdatafeeds_historic_5yr_backdata/);

@@ -2,13 +2,32 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shinnjr/altdatafeeds",
   "title": "AltDataFeeds",
-  "description": "80 niche alt-data stores, 599+ feeds & 2.36B+ public records (OFAC, SEC, FMCSA, FDA, civic).",
+  "description": "80 niche alt-data stores, 625+ feeds & 2.36B+ public records (OFAC, SEC, FMCSA, FDA, civic).",
   "repository": {
     "url": "https://github.com/shinnjr/altdatafeeds-mcp",
     "source": "github"
   },
-  "version": "3.9.1",
+  "version": "3.9.2",
   "websiteUrl": "https://altdatafeeds.com",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@altdatafeeds/mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ALTDATAFEEDS_API_KEY",
+          "description": "Optional AltDataFeeds API key (adf_sbx_... or adf_live_...). Leave blank for free discovery tools or call altdatafeeds_get_sandbox_key for 25 free credits.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
