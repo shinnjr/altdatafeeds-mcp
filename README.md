@@ -4,7 +4,10 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
-[![MCP Registry](https://img.shields.io/badge/MCP-io.github.shinnjr%2Faltdatafeeds-black.svg)](https://altdatafeeds.com/server.json)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.shinnjr%2Faltdatafeeds-black.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=altdatafeeds)
+[![Glama MCP Score](https://glama.ai/mcp/servers/shinnjr/altdatafeeds-mcp/badges/score.svg)](https://glama.ai/mcp/servers/shinnjr/altdatafeeds-mcp)
+
+> **Try Online via Glama:** Browse all 17 tools, check the live quality score, or test AltDataFeeds online using [MCP Inspector on Glama](https://glama.ai/mcp/servers/shinnjr/altdatafeeds-mcp).
 
 Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) — giving Claude, Cursor, Windsurf, and OpenAI Agents deterministic, cited, point-in-time access to **2.36B+ verified public, regulatory, civic, geospatial, sports, and commercial rows** across **80 Niche Stores, 8 Departments, and 599+ verified feeds**.
 
