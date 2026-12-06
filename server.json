@@ -1,27 +1,73 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.shinnjr/altdatafeeds",
-  "description": "Feed your AI data ChatGPT doesn't have: 80 live data stores, 599+ feeds, 17 MCP tools.",
+  "description": "Feed your AI data ChatGPT doesn't have: 80 live stores, 599+ feeds, 2.34B+ rows, 16 MCP tools.",
   "repository": {
     "url": "https://github.com/shinnjr/altdatafeeds-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "3.9.0",
   "websiteUrl": "https://altdatafeeds.com",
+  "tools": [
+    "list_stores",
+    "list_datasets",
+    "search_datasets",
+    "preview_dataset",
+    "query_store",
+    "get_status_diffs",
+    "get_pit_history",
+    "get_ddq",
+    "prediction_vault_search",
+    "quant_ownership_facility_spine",
+    "quant_hazard_ticker_radar",
+    "quant_pit_signals",
+    "quant_portfolio_batch_screen",
+    "civic_search",
+    "historic_5yr_backdata",
+    "query_lake"
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://altdatafeeds.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer token (Bearer adf_sbx_... or Bearer adf_live_...). Omit for free discovery tools.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://altdatafeeds.com/api/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer token (Bearer adf_sbx_... or Bearer adf_live_...). Omit for free discovery tools.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ],
   "packages": [
     {
-      "registryType": "npm",
-      "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "@altdatafeeds/mcp",
-      "version": "1.0.0",
+      "registryType": "github",
+      "identifier": "github:shinnjr/altdatafeeds-mcp",
+      "version": "3.9.0",
       "runtimeHint": "npx",
+      "command": "npx -y github:shinnjr/altdatafeeds-mcp",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "ALTDATAFEEDS_API_KEY",
-          "description": "Optional API key (omit for free discovery or call altdatafeeds_get_sandbox_key for a free 25-credit key).",
+          "description": "Optional API key (omit for free discovery or call POST /api/v1/sandbox-key for a free 25-credit key).",
           "isRequired": false,
           "format": "string",
           "isSecret": true
@@ -33,21 +79,6 @@
           "format": "string",
           "isSecret": false,
           "default": "https://altdatafeeds.com"
-        }
-      ]
-    }
-  ],
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://altdatafeeds.com/api/v1/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Optional Bearer token (Bearer adf_sbx_... or Bearer adf_live_...). Omit for free discovery tools.",
-          "isRequired": false,
-          "format": "string",
-          "isSecret": true
         }
       ]
     }

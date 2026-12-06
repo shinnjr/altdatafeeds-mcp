@@ -1,35 +1,49 @@
 # `@altdatafeeds/mcp`
 
-**Feed your AI data ChatGPT doesn't have.** Plug live data stores straight into Claude, Cursor, ChatGPT, or Goose — 750M+ verified rows · 80 Niche Stores · 599+ feeds · 17 MCP tools.
+**Feed your AI data ChatGPT doesn't have.** Plug live data stores straight into Claude, Cursor, ChatGPT, or Windsurf — 2.34B+ verified rows · 80 Niche Stores · 599+ feeds · Hosted Streamable HTTP + stdio MCP.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
 [![MCP Registry](https://img.shields.io/badge/MCP-io.github.shinnjr%2Faltdatafeeds-black.svg)](https://altdatafeeds.com/server.json)
 
-Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) — giving Claude, Cursor, Windsurf, OpenAI Agents, and Goose deterministic, cited, point-in-time access to **750M+ verified public, regulatory, civic, geospatial, sports, and commercial rows** across **80 Niche Stores, 8 Departments, and 599+ verified feeds**.
+Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) — giving Claude, Cursor, Windsurf, and OpenAI Agents deterministic, cited, point-in-time access to **2.34B+ verified public, regulatory, civic, geospatial, sports, and commercial rows** across **80 Niche Stores, 8 Departments, and 599+ verified feeds**.
 
-Default AI agents give everyone the exact same answers from the same static training data. `@altdatafeeds/mcp` plugs live, verified data stores straight into your agent in **15 seconds — starting with a free `$0` 25-credit Sandbox (no credit card required)** — covering live markets, off-market property, municipal civic records, corporate filings, federal contracts, physical climate hazards, and 5-year verified backdata.
+Default AI agents give everyone the exact same answers from the same static training data. AltDataFeeds plugs live, verified data stores straight into your agent in **15 seconds — starting with a free `$0` 25-credit Sandbox (no credit card required)** — covering live markets, off-market property, municipal civic records, corporate filings, federal contracts, physical climate hazards, and 5-year verified backdata.
 
-- **Zero runtime dependencies** — pure Node.js `>= 20` native `fetch` + stdio JSON-RPC 2.0
+- **Zero-install Hosted Remote MCP (Recommended)** — connect directly to `https://altdatafeeds.com/mcp` (Streamable HTTP) with nothing to install
+- **Working Zero-Dependency stdio MCP** — run directly via `npx -y github:shinnjr/altdatafeeds-mcp` (pure Node.js `>= 20`, zero npm 404)
 - **Free `$0` 25-Credit Sandbox built into MCP** — call `altdatafeeds_get_sandbox_key` right inside your agent chat (no signup, no credit card)
-- **Hosted Remote MCP included** — connect directly to `https://altdatafeeds.com/api/v1/mcp` (Streamable HTTP) or run locally via `npx -y @altdatafeeds/mcp`
 - **Transparent live freshness** — every query carries `X-Data-Last-Updated` and `X-Data-Cadence-Tier` telemetry under explicit Best-Effort Self-Serve Terms
 
 ---
 
 ## 15-Second Free Sandbox Quickstart (`$0`, No Credit Card)
 
-### Option A — One-Command Local MCP (Recommended)
+### Option A — Zero-Install Remote Streamable HTTP MCP (Recommended)
+
+Point Claude Code, Claude Desktop, ChatGPT, or Cursor straight at:
+
+```text
+https://altdatafeeds.com/mcp
+```
+
+In Claude Code:
 
 ```bash
-npx -y @altdatafeeds/mcp
+claude mcp add --transport http altdatafeeds https://altdatafeeds.com/mcp
+```
+
+### Option B — One-Command Local stdio MCP via GitHub (`npx`)
+
+```bash
+npx -y github:shinnjr/altdatafeeds-mcp
 ```
 
 Then ask your AI agent:
 
 > *"Call `altdatafeeds_get_sandbox_key` to mint a free 25-credit key, list the Real Estate Niche Stores, and preview live distressed parcel feeds."*
 
-### Option B — Mint a Free 25-Credit Key via cURL
+### Option C — Mint a Free 25-Credit Key via cURL
 
 ```bash
 curl -sS -X POST https://altdatafeeds.com/api/v1/sandbox-key \
@@ -39,16 +53,6 @@ curl -sS -X POST https://altdatafeeds.com/api/v1/sandbox-key \
 
 Returns an instant `adf_sbx_...` Bearer key with **25 free read credits** (up to 5 rows/query, zero credit card, zero bulk export).
 
-### Option C — Hosted Remote MCP (Streamable HTTP)
-
-Point any remote-capable MCP client directly at:
-
-```text
-https://altdatafeeds.com/api/v1/mcp
-```
-
-Pass `Authorization: Bearer <ALTDATAFEEDS_API_KEY>` (optional — discovery and preview tools work immediately without a key).
-
 ---
 
 ## Install in Your AI Client (Copy & Paste)
@@ -56,19 +60,19 @@ Pass `Authorization: Bearer <ALTDATAFEEDS_API_KEY>` (optional — discovery and 
 ### Claude Code
 
 ```bash
-claude mcp add altdatafeeds -- npx -y @altdatafeeds/mcp
+claude mcp add --transport http altdatafeeds https://altdatafeeds.com/mcp
+```
+
+Or via local stdio (`npx` from GitHub):
+
+```bash
+claude mcp add altdatafeeds -- npx -y github:shinnjr/altdatafeeds-mcp
 ```
 
 Or with your API key:
 
 ```bash
-claude mcp add -e ALTDATAFEEDS_API_KEY=adf_sbx_your_key altdatafeeds -- npx -y @altdatafeeds/mcp
-```
-
-Or via Hosted Streamable HTTP:
-
-```bash
-claude mcp add --transport http altdatafeeds https://altdatafeeds.com/api/v1/mcp
+claude mcp add -e ALTDATAFEEDS_API_KEY=adf_sbx_your_key altdatafeeds -- npx -y github:shinnjr/altdatafeeds-mcp
 ```
 
 ### Claude Desktop
@@ -80,7 +84,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
   "mcpServers": {
     "altdatafeeds": {
       "command": "npx",
-      "args": ["-y", "@altdatafeeds/mcp"],
+      "args": ["-y", "github:shinnjr/altdatafeeds-mcp"],
       "env": {
         "ALTDATAFEEDS_API_KEY": ""
       }
@@ -97,11 +101,8 @@ Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
 {
   "mcpServers": {
     "altdatafeeds": {
-      "command": "npx",
-      "args": ["-y", "@altdatafeeds/mcp"],
-      "env": {
-        "ALTDATAFEEDS_API_KEY": ""
-      }
+      "type": "http",
+      "url": "https://altdatafeeds.com/mcp"
     }
   }
 }
@@ -116,7 +117,7 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
   "mcpServers": {
     "altdatafeeds": {
       "command": "npx",
-      "args": ["-y", "@altdatafeeds/mcp"],
+      "args": ["-y", "github:shinnjr/altdatafeeds-mcp"],
       "env": {
         "ALTDATAFEEDS_API_KEY": ""
       }
@@ -136,7 +137,7 @@ async with MCPServerStdio(
     name="altdatafeeds",
     params={
         "command": "npx",
-        "args": ["-y", "@altdatafeeds/mcp"],
+        "args": ["-y", "github:shinnjr/altdatafeeds-mcp"],
         "env": {
             "ALTDATAFEEDS_API_KEY": os.environ.get("ALTDATAFEEDS_API_KEY", ""),
         },
@@ -147,22 +148,6 @@ async with MCPServerStdio(
         instructions="Verify all corporate, civic, real-estate, and physical-asset claims with AltDataFeeds.",
         mcp_servers=[altdatafeeds_mcp],
     )
-```
-
-### Goose
-
-Add to `~/.config/goose/config.yaml`:
-
-```yaml
-extensions:
-  altdatafeeds:
-    name: altdatafeeds
-    type: stdio
-    cmd: npx
-    args: ["-y", "@altdatafeeds/mcp"]
-    envs:
-      ALTDATAFEEDS_API_KEY: ""
-    enabled: true
 ```
 
 ---
