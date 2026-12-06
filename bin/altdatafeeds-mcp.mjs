@@ -41,14 +41,17 @@ if (opts.help) {
     "Official AltDataFeeds MCP stdio server (zero-dependency Node >= 20).",
     "",
     "Usage:",
-    "  npx @altdatafeeds/mcp [--base-url https://altdatafeeds.com] [--api-key <key>]",
+    "  npx -y github:shinnjr/altdatafeeds-mcp [--base-url https://altdatafeeds.com] [--api-key <key>]",
+    "",
+    "Hosted zero-install MCP (Streamable HTTP):",
+    "  claude mcp add --transport http altdatafeeds https://altdatafeeds.com/mcp",
     "",
     "Environment:",
     "  ALTDATAFEEDS_BASE_URL   API origin (default: https://altdatafeeds.com)",
     "  ALTDATAFEEDS_API_KEY    Optional Bearer key for paid datasets & quant tools",
     "",
     "Zero-key discovery tools work immediately without an API key.",
-    "Unlock paid feeds at https://altdatafeeds.com/pricing",
+    "Unlock paid feeds or credit top-ups at https://altdatafeeds.com/pricing?source=mcp_quota",
   ].join("\n");
   process.stdout.write(`${helpLines}\n`);
   process.exit(0);

@@ -11,6 +11,7 @@ import {
   BUILTIN_TOOLS,
   CHECKOUT_PRICING_URL,
   createMcpServer,
+  MCP_QUOTA_PRICING_URL,
 } from "../src/server.mjs";
 
 const PKG_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -148,7 +149,11 @@ async function startMockApiServer() {
       if (mode === "rest_429") {
         return sendJson(
           429,
-          { error: "quota_exceeded", message: "Rate limit reached." },
+          {
+            error: "quota_exceeded",
+            message: "Rate limit reached.",
+            pricing_url: "/pricing?store=energy-commodities",
+          },
           { "retry-after": "30" },
         );
       }
@@ -458,7 +463,7 @@ test("MCP remote tools/call bridging + 402/429 agent-readable error translation"
     const lastCall = mock.seenRequests.at(-1);
     assert.equal(lastCall.authorization, "Bearer adf_live_bridge_key");
 
-    // 2. HTTP 402 & JSON-RPC -32001 402 translate to agent-readable text with checkout URL
+    // 2. HTTP 402 & JSON-RPC -32001 402 translate to agent-readable text with self-serve mcp_quota checkout URL
     for (const toolName of ["trigger_http_402", "trigger_rpc_402"]) {
       const resp402 = await server.handleMessage({
         jsonrpc: "2.0",
@@ -470,9 +475,10 @@ test("MCP remote tools/call bridging + 402/429 agent-readable error translation"
       assert.equal(resp402.result.isError, true);
       assert.match(resp402.result.content[0].text, /402/);
       assert.ok(resp402.result.content[0].text.includes(CHECKOUT_PRICING_URL));
+      assert.ok(resp402.result.content[0].text.includes(MCP_QUOTA_PRICING_URL));
     }
 
-    // 3. HTTP 429 & JSON-RPC -32001 429 translate cleanly with Retry-After and checkout URL
+    // 3. HTTP 429 & JSON-RPC -32001 429 translate cleanly with Retry-After and self-serve mcp_quota checkout URL
     for (const toolName of ["trigger_http_429", "trigger_rpc_429"]) {
       const resp429 = await server.handleMessage({
         jsonrpc: "2.0",
@@ -484,9 +490,10 @@ test("MCP remote tools/call bridging + 402/429 agent-readable error translation"
       assert.equal(resp429.result.isError, true);
       assert.match(resp429.result.content[0].text, /429/);
       assert.ok(resp429.result.content[0].text.includes(CHECKOUT_PRICING_URL));
+      assert.ok(resp429.result.content[0].text.includes(MCP_QUOTA_PRICING_URL));
     }
 
-    // 4. Local REST 402/429 also translate cleanly
+    // 4. Local REST 402/429 and sandbox 429 also translate cleanly with mcp_quota & resolved pricing_url
     mock.setMode("rest_402");
     const rest402 = await server.handleMessage({
       jsonrpc: "2.0",
@@ -499,6 +506,34 @@ test("MCP remote tools/call bridging + 402/429 agent-readable error translation"
     });
     assert.equal(rest402.result.isError, true);
     assert.ok(rest402.result.content[0].text.includes(CHECKOUT_PRICING_URL));
+    assert.ok(rest402.result.content[0].text.includes(MCP_QUOTA_PRICING_URL));
+
+    mock.setMode("rest_429");
+    const rest429 = await server.handleMessage({
+      jsonrpc: "2.0",
+      id: 231,
+      method: "tools/call",
+      params: {
+        name: "altdatafeeds_preview_dataset",
+        arguments: { slug: "us-stranded-power-brownfields-bess-dc-sites" },
+      },
+    });
+    assert.equal(rest429.result.isError, true);
+    assert.ok(rest429.result.content[0].text.includes(MCP_QUOTA_PRICING_URL));
+    assert.ok(
+      rest429.result.content[0].text.includes(`${mock.baseUrl}/pricing?store=energy-commodities`),
+    );
+
+    mock.setMode("sandbox_429");
+    const sbx429 = await server.handleMessage({
+      jsonrpc: "2.0",
+      id: 232,
+      method: "tools/call",
+      params: { name: "altdatafeeds_get_sandbox_key", arguments: {} },
+    });
+    assert.equal(sbx429.result.isError, true);
+    assert.match(sbx429.result.content[0].text, /429/);
+    assert.ok(sbx429.result.content[0].text.includes(MCP_QUOTA_PRICING_URL));
 
     mock.setMode("ok");
     // 5. Unknown remote tool preserves JSON-RPC -32601 error
@@ -588,7 +623,7 @@ test("bin/altdatafeeds-mcp.mjs stdio child process end-to-end", async () => {
   }
 });
 
-test("MCP 17-tool annotations, live 750M+/80/574+ instructions, sandbox key, civic & 5yr tools", async () => {
+test("MCP 17-tool annotations, live 2.36B+/80/599+ instructions, sandbox key, civic & 5yr tools", async () => {
   assert.equal(BUILTIN_TOOLS.length, 17, "must expose all 17 builtin MCP tools");
   for (const tool of BUILTIN_TOOLS) {
     assert.ok(tool.annotations, `tool ${tool.name} missing MCP annotations`);
@@ -624,11 +659,12 @@ test("MCP 17-tool annotations, live 750M+/80/574+ instructions, sandbox key, civ
     });
     const instr = initResp.result.instructions;
     assert.match(instr, /Feed your AI data ChatGPT doesn't have/i);
-    assert.match(instr, /750M\+ rows/);
+    assert.match(instr, /2\.36B\+ rows/);
     assert.match(instr, /80 Niche Stores/);
     assert.match(instr, /8 Departments/);
     assert.match(instr, /599\+ verified feeds/);
-    assert.doesNotMatch(instr, /18 verticals|347\+ datasets|629M/);
+    assert.match(instr, /17 MCP tools/);
+    assert.doesNotMatch(instr, /750M\+|2\.34B\+|18 verticals|347\+ datasets|629M/);
 
     const sbxResp = await server.handleMessage({
       jsonrpc: "2.0",
@@ -739,6 +775,8 @@ test("Registry manifests (package.json, server.json, smithery.yaml, glama.json, 
   assert.match(readme, /altdatafeeds_quant_pit_signals/);
   assert.match(readme, /altdatafeeds_quant_portfolio_batch_screen/);
   assert.match(readme, /altdatafeeds\.com/);
+  assert.match(readme, /2\.36B\+/);
+  assert.match(readme, /17 MCP tools/);
   assert.match(readme, /MIT — Copyright © 2026 AltDataFeeds/);
-  assert.doesNotMatch(readme, /18 verticals|347\+ datasets|629M/);
+  assert.doesNotMatch(readme, /750M\+|2\.34B\+|18 verticals|347\+ datasets|629M/);
 });

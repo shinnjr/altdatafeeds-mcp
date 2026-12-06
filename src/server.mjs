@@ -2,6 +2,7 @@ import { createInterface } from "node:readline";
 
 export const DEFAULT_BASE_URL = "https://altdatafeeds.com";
 export const CHECKOUT_PRICING_URL = "https://altdatafeeds.com/pricing";
+export const MCP_QUOTA_PRICING_URL = "https://altdatafeeds.com/pricing?source=mcp_quota";
 export const PROTOCOL_VERSION = "2024-11-05";
 export const SERVER_INFO = Object.freeze({
   name: "@altdatafeeds/mcp",
@@ -307,7 +308,8 @@ export const BUILTIN_RESOURCES = Object.freeze([
   {
     uri: "altdatafeeds://feeds",
     name: "AltDataFeeds Store & Dataset Directory",
-    description: "All 80 Niche Stores across 8 Departments and 574+ verified feed slugs.",
+    description:
+      "All 80 Niche Stores across 8 Departments and 599+ verified feed slugs (2.36B+ rows).",
     mimeType: "application/json",
   },
   {
@@ -354,15 +356,42 @@ function extractMessageFromPayload(data, rawText) {
     .slice(0, 300);
 }
 
-function buildAgentAccessErrorResult({ status, toolName, message, data, retryAfter }) {
-  const checkoutFromPayload =
-    data && typeof data === "object" && typeof data.checkout_url === "string"
-      ? data.checkout_url.trim()
-      : "";
-  const extraPricing =
-    data && typeof data === "object" && typeof data.pricing_url === "string"
-      ? data.pricing_url.trim()
-      : "";
+function resolveAbsoluteUrl(rawUrl, baseUrl = DEFAULT_BASE_URL) {
+  const trimmed = String(rawUrl || "").trim();
+  if (!trimmed) return "";
+  try {
+    if (/^https?:\/\//i.test(trimmed)) {
+      return new URL(trimmed).toString();
+    }
+    if (trimmed.startsWith("/")) {
+      const origin = String(baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, "");
+      return new URL(trimmed, `${origin}/`).toString();
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+function buildAgentAccessErrorResult({
+  status,
+  toolName,
+  message,
+  data,
+  retryAfter,
+  baseUrl = DEFAULT_BASE_URL,
+}) {
+  const cleanBase = String(baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, "");
+  const checkoutFromPayload = resolveAbsoluteUrl(
+    data && typeof data === "object" ? data.checkout_url : "",
+    cleanBase,
+  );
+  const extraPricing = resolveAbsoluteUrl(
+    data && typeof data === "object" ? data.pricing_url : "",
+    cleanBase,
+  );
+  const primaryUpgradeUrl =
+    status === 402 || status === 429 ? MCP_QUOTA_PRICING_URL : CHECKOUT_PRICING_URL;
 
   const lines = [];
   if (status === 402) {
@@ -385,12 +414,22 @@ function buildAgentAccessErrorResult({ status, toolName, message, data, retryAft
 
   if (message) lines.push(`Server detail: ${message}`);
   if (retryAfter) lines.push(`Retry-After: ${retryAfter} seconds`);
-  lines.push(`Get or upgrade an API key at: ${CHECKOUT_PRICING_URL}`);
-  if (checkoutFromPayload && checkoutFromPayload !== CHECKOUT_PRICING_URL) {
+  if (status === 402 || status === 429) {
+    lines.push(`Upgrade or top up credits self-serve at: ${primaryUpgradeUrl}`);
+    lines.push(
+      "Self-serve plans ($49–$499/mo, unlimited seats) or prepaid credit top-ups ($49 for +10,000 credits / $199 for +50,000 credits) activate instantly via Stripe.",
+    );
+  } else {
+    lines.push(`Get or upgrade an API key at: ${primaryUpgradeUrl}`);
+  }
+  if (checkoutFromPayload && checkoutFromPayload !== primaryUpgradeUrl) {
     lines.push(`Direct checkout URL: ${checkoutFromPayload}`);
   } else if (
     extraPricing &&
+    extraPricing !== primaryUpgradeUrl &&
     extraPricing !== CHECKOUT_PRICING_URL &&
+    extraPricing !== `${cleanBase}/pricing` &&
+    extraPricing !== `${cleanBase}/#pricing` &&
     extraPricing !== `${DEFAULT_BASE_URL}/#pricing`
   ) {
     lines.push(`Pricing URL: ${extraPricing}`);
@@ -633,6 +672,7 @@ export function createMcpServer({
           message: extractMessageFromPayload(res.data, res.text),
           data: res.data,
           retryAfter: res.retryAfter,
+          baseUrl: resolvedBaseUrl,
         }),
       };
     }
@@ -748,6 +788,7 @@ export function createMcpServer({
             message: extractMessageFromPayload(res.data, res.text),
             data: res.data,
             retryAfter: res.retryAfter,
+            baseUrl: resolvedBaseUrl,
           }),
         );
       }
@@ -847,6 +888,7 @@ export function createMcpServer({
           message: extractMessageFromPayload(res.data, res.text),
           data: res.data,
           retryAfter: res.retryAfter,
+          baseUrl: resolvedBaseUrl,
         }),
       );
     }
@@ -876,6 +918,7 @@ export function createMcpServer({
             message: res.data.error.message || "",
             data: res.data.error.data,
             retryAfter: res.retryAfter,
+            baseUrl: resolvedBaseUrl,
           }),
         );
       }
@@ -897,7 +940,7 @@ export function createMcpServer({
           {
             uri,
             mimeType: "text/plain",
-            text: `AltDataFeeds Self-Serve Pricing: ${CHECKOUT_PRICING_URL}\n- Free Sandbox: $0 (25 credits, no credit card — call altdatafeeds_get_sandbox_key)\n- Niche Store: $49–$149/mo ($490–$1,490/yr, unlimited seats)\n- Department Pass: $199–$299/mo ($1,990–$2,990/yr, all stores in 1 of 8 Departments)\n- All-Access Mall Pass: $499/mo ($4,990/yr, all 80 Niche Stores & 599+ verified feeds)\nBest-Effort Self-Serve Terms · 1-click Stripe portal cancel.`,
+            text: `AltDataFeeds Self-Serve Pricing: ${CHECKOUT_PRICING_URL}\n- Free Sandbox: $0 (25 credits, no credit card — call altdatafeeds_get_sandbox_key)\n- Niche Store: $49–$149/mo ($490–$1,490/yr, unlimited seats)\n- Department Pass: $199–$299/mo ($1,990–$2,990/yr, all stores in 1 of 8 Departments)\n- All-Access Mall Pass: $499/mo ($4,990/yr, all 80 Niche Stores, 599+ verified feeds & 2.36B+ rows)\n- Prepaid Credit Top-Ups: $49 (+10,000 credits) or $199 (+50,000 credits)\nBest-Effort Self-Serve Terms · 1-click Stripe portal cancel.`,
           },
         ],
       });
@@ -975,7 +1018,7 @@ export function createMcpServer({
         },
         serverInfo: SERVER_INFO,
         instructions:
-          "Feed your AI data ChatGPT doesn't have — AltDataFeeds plugs live, verified data stores into your agent spanning 750M+ rows across 80 Niche Stores, 8 Departments, and 599+ verified feeds (17 MCP tools). Call altdatafeeds_get_sandbox_key for a free 25-credit sandbox key ($0, no credit card), or use altdatafeeds_status, altdatafeeds_list_stores, altdatafeeds_search_feeds, and altdatafeeds_preview_dataset immediately with zero API key.",
+          "Feed your AI data ChatGPT doesn't have — AltDataFeeds plugs live, verified data stores into your agent spanning 2.36B+ rows across 80 Niche Stores, 8 Departments, and 599+ verified feeds (17 MCP tools). Call altdatafeeds_get_sandbox_key for a free 25-credit sandbox key ($0, no credit card), or use altdatafeeds_status, altdatafeeds_list_stores, altdatafeeds_search_feeds, and altdatafeeds_preview_dataset immediately with zero API key.",
       });
     }
     if (method === "ping") {

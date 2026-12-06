@@ -1,12 +1,12 @@
 # `@altdatafeeds/mcp`
 
-**Feed your AI data ChatGPT doesn't have.** Plug live data stores straight into Claude, Cursor, ChatGPT, or Windsurf — 2.34B+ verified rows · 80 Niche Stores · 599+ feeds · Hosted Streamable HTTP + stdio MCP.
+**Feed your AI data ChatGPT doesn't have.** Plug live data stores straight into Claude, Cursor, ChatGPT, or Windsurf — 2.36B+ verified rows · 80 Niche Stores · 599+ feeds · 17 MCP tools · Hosted Streamable HTTP + stdio MCP.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
 [![MCP Registry](https://img.shields.io/badge/MCP-io.github.shinnjr%2Faltdatafeeds-black.svg)](https://altdatafeeds.com/server.json)
 
-Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) — giving Claude, Cursor, Windsurf, and OpenAI Agents deterministic, cited, point-in-time access to **2.34B+ verified public, regulatory, civic, geospatial, sports, and commercial rows** across **80 Niche Stores, 8 Departments, and 599+ verified feeds**.
+Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) — giving Claude, Cursor, Windsurf, and OpenAI Agents deterministic, cited, point-in-time access to **2.36B+ verified public, regulatory, civic, geospatial, sports, and commercial rows** across **80 Niche Stores, 8 Departments, and 599+ verified feeds**.
 
 Default AI agents give everyone the exact same answers from the same static training data. AltDataFeeds plugs live, verified data stores straight into your agent in **15 seconds — starting with a free `$0` 25-credit Sandbox (no credit card required)** — covering live markets, off-market property, municipal civic records, corporate filings, federal contracts, physical climate hazards, and 5-year verified backdata.
 

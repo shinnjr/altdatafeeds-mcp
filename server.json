@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.shinnjr/altdatafeeds",
-  "description": "Feed your AI data ChatGPT doesn't have: 80 live stores, 599+ feeds, 2.34B+ rows, 16 MCP tools.",
+  "description": "Feed your AI data ChatGPT doesn't have: 80 Niche Stores, 599+ feeds, 2.36B+ rows, 17 MCP tools.",
   "repository": {
     "url": "https://github.com/shinnjr/altdatafeeds-mcp",
     "source": "github"
