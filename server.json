@@ -1,31 +1,14 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shinnjr/altdatafeeds",
-  "description": "Feed your AI data ChatGPT doesn't have: 80 Niche Stores, 599+ feeds, 2.36B+ rows, 17 MCP tools.",
+  "title": "AltDataFeeds",
+  "description": "80 niche alt-data stores, 599+ feeds & 2.36B+ public records (OFAC, SEC, FMCSA, FDA, civic).",
   "repository": {
     "url": "https://github.com/shinnjr/altdatafeeds-mcp",
     "source": "github"
   },
-  "version": "3.9.0",
+  "version": "3.9.1",
   "websiteUrl": "https://altdatafeeds.com",
-  "tools": [
-    "list_stores",
-    "list_datasets",
-    "search_datasets",
-    "preview_dataset",
-    "query_store",
-    "get_status_diffs",
-    "get_pit_history",
-    "get_ddq",
-    "prediction_vault_search",
-    "quant_ownership_facility_spine",
-    "quant_hazard_ticker_radar",
-    "quant_pit_signals",
-    "quant_portfolio_batch_screen",
-    "civic_search",
-    "historic_5yr_backdata",
-    "query_lake"
-  ],
   "remotes": [
     {
       "type": "streamable-http",
@@ -50,35 +33,6 @@
           "isRequired": false,
           "format": "string",
           "isSecret": true
-        }
-      ]
-    }
-  ],
-  "packages": [
-    {
-      "registryType": "github",
-      "identifier": "github:shinnjr/altdatafeeds-mcp",
-      "version": "3.9.0",
-      "runtimeHint": "npx",
-      "command": "npx -y github:shinnjr/altdatafeeds-mcp",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "ALTDATAFEEDS_API_KEY",
-          "description": "Optional API key (omit for free discovery or call POST /api/v1/sandbox-key for a free 25-credit key).",
-          "isRequired": false,
-          "format": "string",
-          "isSecret": true
-        },
-        {
-          "name": "ALTDATAFEEDS_BASE_URL",
-          "description": "Optional API origin override (defaults to https://altdatafeeds.com).",
-          "isRequired": false,
-          "format": "string",
-          "isSecret": false,
-          "default": "https://altdatafeeds.com"
         }
       ]
     }

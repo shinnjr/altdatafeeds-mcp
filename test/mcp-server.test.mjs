@@ -742,12 +742,11 @@ test("Registry manifests (package.json, server.json, smithery.yaml, glama.json, 
   const serverJson = JSON.parse(readFileSync(join(PKG_DIR, "server.json"), "utf8"));
   assert.equal(
     serverJson.$schema,
-    "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+    "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   );
   assert.equal(serverJson.name, "io.github.shinnjr/altdatafeeds");
   assert.ok(serverJson.description.length > 0 && serverJson.description.length <= 100);
-  assert.equal(serverJson.packages[0].identifier, "github:shinnjr/altdatafeeds-mcp");
-  assert.equal(serverJson.packages[0].registryType, "github");
+  assert.equal(serverJson.repository.url, "https://github.com/shinnjr/altdatafeeds-mcp");
   assert.equal(serverJson.remotes[0].type, "streamable-http");
   assert.equal(serverJson.remotes[0].url, "https://altdatafeeds.com/mcp");
 
