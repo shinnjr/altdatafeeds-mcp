@@ -752,6 +752,9 @@ test("Registry manifests (package.json, server.json, smithery.yaml, glama.json, 
   assert.equal(serverJson.packages[0].registryType, "npm");
   assert.equal(serverJson.packages[0].identifier, "@altdatafeeds/mcp");
   assert.equal(serverJson.packages[0].version, "1.0.0");
+  assert.ok(Array.isArray(serverJson.icons) && serverJson.icons.length >= 2);
+  assert.equal(serverJson.icons[0].src, "https://altdatafeeds.com/icon-64.png");
+  assert.equal(serverJson.icons[1].src, "https://altdatafeeds.com/icon-512.png");
 
   const glamaJson = JSON.parse(readFileSync(join(PKG_DIR, "glama.json"), "utf8"));
   assert.equal(glamaJson.$schema, "https://glama.ai/mcp/schemas/server.json");
@@ -777,7 +780,11 @@ test("Registry manifests (package.json, server.json, smithery.yaml, glama.json, 
   assert.match(readme, /altdatafeeds_quant_pit_signals/);
   assert.match(readme, /altdatafeeds_quant_portfolio_batch_screen/);
   assert.match(readme, /altdatafeeds\.com/);
-  assert.match(readme, /2\.36B\+/);
+  assert.match(readme, /2\.38B\+/);
+  assert.match(readme, /90 Niche Stores/);
+  assert.match(readme, /782\+/);
+  assert.match(readme, /OAuth 2\.1/);
+  assert.match(readme, /glama\.ai\/mcp\/servers\/@shinnjr\/altdatafeeds-mcp/);
   assert.match(readme, /17 MCP tools/);
   assert.match(readme, /MIT — Copyright © 2026 AltDataFeeds/);
   assert.doesNotMatch(readme, /750M\+|2\.34B\+|18 verticals|347\+ datasets|629M/);
