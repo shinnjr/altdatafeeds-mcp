@@ -1,6 +1,6 @@
 # `@altdatafeeds/mcp`
 
-**Feed your AI data ChatGPT doesn't have.** Plug **90 live Niche Data Stores**, **782+ verified feeds**, and **2.38B+ verified public records** straight into Claude, ChatGPT, Cursor, or Windsurf — hosted Streamable HTTP MCP (`16` strictly read-only tools) + one-command npm stdio MCP (`17` MCP tools).
+**Feed your AI data ChatGPT doesn't have.** Plug **96 live Niche Data Stores**, **877 verified feeds**, and **2.34B+ SHA-256 verified public records** straight into Claude, ChatGPT, Cursor, or Windsurf - hosted Streamable HTTP MCP (`16` strictly read-only tools) + one-command npm stdio MCP (`17` MCP tools).
 
 [![AltDataFeeds MCP server](https://glama.ai/mcp/servers/@shinnjr/altdatafeeds-mcp/badge)](https://glama.ai/mcp/servers/@shinnjr/altdatafeeds-mcp)
 [![Glama MCP Score](https://glama.ai/mcp/servers/shinnjr/altdatafeeds-mcp/badges/score.svg)](https://glama.ai/mcp/servers/shinnjr/altdatafeeds-mcp)
@@ -18,15 +18,15 @@ Before installing, you can explore the live listing at [glama.ai/mcp/servers/@sh
 
 ---
 
-Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) — giving Claude, ChatGPT, Cursor, Windsurf, and autonomous AI agents deterministic, cited, point-in-time access to **2.38B+ verified public, regulatory, civic, geospatial, sports, and commercial records** across **90 Niche Stores, 8 Departments, and 782+ verified feeds** (OFAC, SEC, FMCSA, FDA, EPA, NOAA, municipal civic veins, and 5-year historical archives).
+Official Model Context Protocol (MCP) server for [AltDataFeeds](https://altdatafeeds.com) - giving Claude, ChatGPT, Cursor, Windsurf, and autonomous AI agents deterministic, cited, point-in-time access to **2.34B+ verified public, regulatory, civic, geospatial, sports, and commercial records** across **96 Niche Stores, 8 Departments, and 877 verified feeds** (OFAC, SEC, FMCSA, FDA, EPA, NOAA, municipal civic veins, and 5-year historical archives).
 
-Default AI models give everyone the exact same answers from the same static training cutoffs. AltDataFeeds connects live, verified data stores straight into your agent in **15 seconds — starting with a free `$0` 25-credit Sandbox (no credit card required)**:
+Default AI models give everyone the exact same answers from the same static training cutoffs. AltDataFeeds connects live, verified data stores straight into your agent in **15 seconds - starting with a free `$0` 25-credit Sandbox (no credit card required)**:
 
-- **Zero-Install Hosted Remote MCP (Recommended)** — connect directly to `https://altdatafeeds.com/mcp` (Streamable HTTP) with **OAuth 2.1 + PKCE (`S256`)** and Dynamic Client Registration
-- **16 Strictly Read-Only Hosted Tools** — every remote tool declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and a human-readable `title`
-- **SHA-256 Cryptographic Query Receipts** — every response includes a verifiable `shinn_pit_receipt_v1` provenance receipt with source lineage, row counts, and timestamps
-- **Flexible Agent Payments** — free `$0` 25-credit sandbox, self-serve monthly plans, **x402 Base Mainnet (`eip155:8453` USDC)** pay-per-call discovery, and **Prepaid Agent Wallets** (`$25 / $100 / $500`, zero subscription required)
-- **One-Command Public npm stdio MCP** — run locally via `npx -y @altdatafeeds/mcp` (live on [npmjs.com](https://www.npmjs.com/package/@altdatafeeds/mcp), pure Node.js `>= 20`, zero dependencies, 17 MCP tools including local sandbox-key & status helpers)
+- **Zero-Install Hosted Remote MCP (Recommended)** - connect directly to `https://altdatafeeds.com/mcp` (Streamable HTTP) with **OAuth 2.1 + PKCE (`S256`)** and Dynamic Client Registration
+- **16 Strictly Read-Only Hosted Tools** - every remote tool declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and a human-readable `title`
+- **SHA-256 Cryptographic Query Receipts** - every response includes a verifiable `shinn_pit_receipt_v1` provenance receipt with source lineage, row counts, and timestamps
+- **Flexible Agent Payments** - free `$0` 25-credit sandbox, self-serve monthly plans, **x402 Base Mainnet (`eip155:8453` USDC)** pay-per-call discovery, and **Prepaid Agent Wallets** (`$25 / $100 / $500`, zero subscription required)
+- **One-Command Public npm stdio MCP** - run locally via `npx -y @altdatafeeds/mcp` (live on [npmjs.com](https://www.npmjs.com/package/@altdatafeeds/mcp), pure Node.js `>= 20`, zero dependencies, 17 MCP tools including local sandbox-key & status helpers)
 
 ---
 
@@ -46,7 +46,7 @@ Free discovery and preview tools work immediately without an API key; invalid Be
 For autonomous agents that need data without monthly subscriptions:
 
 - **x402 Discovery Manifest:** <https://altdatafeeds.com/.well-known/x402.json> (x402 v2 · Base Mainnet `eip155:8453` USDC rate schedule from `$0.002` catalog lookups to `$0.05` bulk slices)
-- **Prepaid Agent Wallets (No Subscription):** <https://altdatafeeds.com/pricing#agent-wallets> — instant `adf_payg_...` keys with `$25` (1,250 calls), `$100` (5,500 calls), or `$500` (30,000 calls) packs and optional auto-reload
+- **Prepaid Agent Wallets (No Subscription):** <https://altdatafeeds.com/pricing#agent-wallets> - instant `adf_payg_...` keys with `$25` (1,250 calls), `$100` (5,500 calls), or `$500` (30,000 calls) packs and optional auto-reload
 
 ### SHA-256 Cryptographic Query Receipts (`shinn_pit_receipt_v1`)
 Every live MCP query returns a deterministic **SHA-256 Cryptographic Query Receipt** (`provenance_receipt`) stamping the exact query parameters, dataset slug, UTC observation timestamp, row count, and SHA-256 content hash so downstream analysts, compliance teams, and agents can independently audit every cited fact.
@@ -55,7 +55,7 @@ Every live MCP query returns a deterministic **SHA-256 Cryptographic Query Recei
 
 ## 15-Second Free Sandbox Quickstart (`$0`, No Credit Card)
 
-### Option A — Zero-Install Remote Streamable HTTP MCP (Recommended)
+### Option A - Zero-Install Remote Streamable HTTP MCP (Recommended)
 
 Point Claude, ChatGPT, Cursor, or Windsurf straight at:
 
@@ -69,7 +69,7 @@ In Claude Code:
 claude mcp add --transport http altdatafeeds https://altdatafeeds.com/mcp
 ```
 
-### Option B — One-Command Local stdio MCP via npm (`npx`)
+### Option B - One-Command Local stdio MCP via npm (`npx`)
 
 ```bash
 npx -y @altdatafeeds/mcp
@@ -79,7 +79,7 @@ Then ask your AI agent:
 
 > *"Call `altdatafeeds_get_sandbox_key` to mint a free 25-credit key, list the Real Estate Niche Stores, and preview live distressed parcel feeds."*
 
-### Option C — Mint a Free 25-Credit Key via cURL
+### Option C - Mint a Free 25-Credit Key via cURL
 
 ```bash
 curl -sS -X POST https://altdatafeeds.com/api/v1/sandbox-key \
@@ -188,7 +188,7 @@ async with MCPServerStdio(
 
 ---
 
-## Hosted Remote MCP — 16 Strictly Read-Only Tools (`https://altdatafeeds.com/mcp`)
+## Hosted Remote MCP - 16 Strictly Read-Only Tools (`https://altdatafeeds.com/mcp`)
 
 Every hosted tool declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`, and a human-readable `title`, and attaches a `shinn_pit_receipt_v1` SHA-256 provenance receipt.
 
@@ -249,14 +249,14 @@ Drop any of these straight into Claude, ChatGPT, or Cursor after connecting `htt
 
 ## Self-Serve Pricing (Zero Calls · Cancel in 1 Click)
 
-Every plan is 100% self-serve via Stripe Checkout & Billing Portal — no sales calls, no procurement paperwork, and explicit **Best-Effort / As-Is Self-Serve Terms** backed by automated self-healing pipelines and live freshness headers.
+Every plan is 100% self-serve via Stripe Checkout & Billing Portal - no sales calls, no procurement paperwork, and explicit **Best-Effort / As-Is Self-Serve Terms** backed by automated self-healing pipelines and live freshness headers.
 
 | Plan | Monthly | Annual (2 Months Free) | Included Credits | Scope |
 | :--- | :-----: | :--------------------: | :--------------: | :---- |
 | **Free Sandbox** | `$0` | `$0` | 25 credits (one-time) | Any Niche Store (max 5 rows/query, no credit card) |
 | **Prepaid Agent Wallet** | `$25 / $100 / $500` | One-time (no sub) | 1,250 / 5,500 / 30,000 calls | Pay-per-call `adf_payg_...` key + x402 Base Mainnet USDC schedule |
-| **Niche Store** | `$49–$149/mo` | `$490–$1,490/yr` | 3,000–5,000 / mo | 1 Niche Store · CSV/JSON/Parquet + MCP/API · up to 2 seats |
-| **Department Pass** | `$199–$299/mo` | `$1,990–$2,990/yr` | 15,000 / mo | All Niche Stores in 1 of 8 Departments · up to 5 seats |
+| **Niche Store** | `$49-$149/mo` | `$490-$1,490/yr` | 3,000-5,000 / mo | 1 Niche Store · CSV/JSON/Parquet + MCP/API · up to 2 seats |
+| **Department Pass** | `$199-$299/mo` | `$1,990-$2,990/yr` | 15,000 / mo | All Niche Stores in 1 of 8 Departments · up to 5 seats |
 | **All-Access Mall Pass** | `$499/mo` | `$4,990/yr` | 50,000 / mo | All 90 Niche Stores & 782+ verified feeds · unlimited seats |
 | **Prepaid Credit Top-Ups** | `$49` / `$199` | One-time | `+10,000` / `+50,000` | Instant reload on any active paid API key |
 
@@ -287,4 +287,10 @@ Get or upgrade an API key anytime at <https://altdatafeeds.com/pricing>.
 
 ## License
 
-MIT — Copyright © 2026 AltDataFeeds (<https://altdatafeeds.com>)
+MIT - Copyright © 2026 AltDataFeeds (<https://altdatafeeds.com>)
+
+## Live 2026 Coverage & Discovery Endpoints
+
+- **2026 Pricing & Coverage Benchmark:** <https://altdatafeeds.com/stats>
+- **Frequently Asked Questions:** <https://altdatafeeds.com/faq>
+- **AI Discovery & Agent Cards:** <https://altdatafeeds.com/.well-known/mcp/server-card.json>, <https://altdatafeeds.com/.well-known/agent-card.json>, <https://altdatafeeds.com/llms.txt>
